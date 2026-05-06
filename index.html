@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Morse Master - Convert text to Morse code and Morse code to text instantly with audio, visual signals, and training mode." />
+  <title>Morse Master | Text ↔ Morse Code Converter</title>
+
+ <!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+ <!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-orb orb-three"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Navbar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Morse Master home">
+        <span class="logo-icon"><i class="fa-solid fa-signal"></i></span>
+        Morse Master
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#converter">Converter</a>
+        <a href="#training">Training</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Landing Page -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">
+            <i class="fa-solid fa-bolt"></i>
+            Fast, visual, and interactive
+          </p>
+
+          <h1>Convert Text ↔ Morse Code Instantly</h1>
+
+          <p class="hero-subtitle">
+            <span id="typingText"></span><span class="typing-cursor">|</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#converter" class="btn btn-primary glow-btn">
+              Start Converting
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#training" class="btn btn-ghost">
+              Try Training Mode
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card glass-card reveal">
+          <div class="morse-preview">
+            <div class="preview-header">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="preview-code">
+              <p>HELLO WORLD</p>
+              <strong>.... . .-.. .-.. --- / .-- --- .-. .-.. -..</strong>
+            </div>
+
+            <div class="signal-row">
+              <span class="signal-dot"></span>
+              <span class="signal-dash"></span>
+              <span class="signal-dot"></span>
+              <span class="signal-dash"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section id="converter" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Core Converter</p>
+          <h2>Translate both ways in seconds</h2>
+          <p>
+            Type regular text or Morse code and convert instantly with audio and visual feedback.
+          </p>
+        </div>
+
+        <div class="converter-grid">
+          <article class="glass-card converter-panel reveal">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-keyboard"></i> Text Input</h3>
+              <button class="mini-btn" id="copyTextBtn" aria-label="Copy text input">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <textarea
+              id="textInput"
+              placeholder="Type your message here..."
+              aria-label="Text input"
+            ></textarea>
+
+            <button class="btn btn-primary full-btn" id="toMorseBtn">
+              Convert to Morse
+            </button>
+          </article>
+
+          <article class="glass-card converter-panel reveal">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-code"></i> Morse Code Input</h3>
+              <button class="mini-btn" id="copyMorseBtn" aria-label="Copy Morse input">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <textarea
+              id="morseInput"
+              placeholder="Use dots, dashes, spaces, and / for words..."
+              aria-label="Morse code input"
+            ></textarea>
+
+            <button class="btn btn-secondary full-btn" id="toTextBtn">
+              Convert to Text
+            </button>
+          </article>
+        </div>
+
+        <div class="converter-actions reveal">
+          <button class="btn btn-accent" id="playSoundBtn">
+            <i class="fa-solid fa-volume-high"></i>
+            Play Sound
+          </button>
+
+          <button class="btn btn-ghost" id="visualSignalBtn">
+            <i class="fa-solid fa-lightbulb"></i>
+            Visual Signal
+          </button>
+
+          <button class="btn btn-danger" id="clearBtn">
+            <i class="fa-solid fa-trash"></i>
+            Clear
+          </button>
+        </div>
+
+        <div class="signal-dashboard reveal">
+          <div class="glass-card output-card">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-terminal"></i> Output</h3>
+
+              <button class="mini-btn" id="copyOutputBtn" aria-label="Copy output">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <div id="outputBox" class="output-box" aria-live="polite">
+              Your conversion result will appear here.
+            </div>
+          </div>
+
+          <div class="glass-card visual-card">
+            <h3><i class="fa-solid fa-circle-nodes"></i> Signal Monitor</h3>
+
+            <div class="signal-light-wrap">
+              <div id="signalLight" class="signal-light" aria-label="Visual Morse signal"></div>
+            </div>
+
+            <div class="waveform" id="waveform" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <p class="muted">Audio and visual pulses follow Morse timing.</p>
+          </div>
+        </div>
+
+        <div class="glass-card history-card reveal">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Conversion History</h3>
+            <button class="mini-btn" id="clearHistoryBtn" aria-label="Clear history">
+              Clear
+            </button>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <p class="muted">No history yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Mode -->
+    <section id="training" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Training Mode</p>
+          <h2>Practice Morse recognition</h2>
+          <p>
+            Decode random letters and words, check your answer, and build your score.
+          </p>
+        </div>
+
+        <div class="training-grid">
+          <article class="glass-card training-card reveal">
+            <div class="training-top">
+              <div>
+                <p class="muted">Convert this to Morse:</p>
+                <h3 id="trainingPrompt">READY</h3>
+              </div>
+
+              <div class="score-pill">
+                Score: <span id="scoreValue">0</span>
+              </div>
+            </div>
+
+            <input
+              id="trainingInput"
+              type="text"
+              placeholder="Enter Morse answer..."
+              aria-label="Training answer input"
+            />
+
+            <div class="training-actions">
+              <button class="btn btn-primary" id="checkAnswerBtn">
+                Check Answer
+              </button>
+
+              <button class="btn btn-ghost" id="newPromptBtn">
+                New Prompt
+              </button>
+            </div>
+
+            <div id="trainingFeedback" class="training-feedback" aria-live="polite"></div>
+
+            <div class="progress-wrap" aria-label="Training progress">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </article>
+
+          <article class="glass-card cheat-card reveal">
+            <h3><i class="fa-solid fa-book-open"></i> Quick Reference</h3>
+
+            <div id="cheatGrid" class="cheat-grid"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Features</p>
+          <h2>Everything you need to learn and convert</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-card reveal">
+            <i class="fa-solid fa-right-left"></i>
+            <h3>Bidirectional Conversion</h3>
+            <p>Convert text to Morse and Morse back to readable text with validation.</p>
+          </article>
+
+          <article class="feature-card glass-card reveal">
+            <i class="fa-solid fa-volume-high"></i>
+            <h3>Audio & Visual Signals</h3>
+            <p>Hear beeps and watch a light blink using authentic dot and dash timing.</p>
+          </article>
+
+          <article class="feature-card glass-card reveal">
+            <i class="fa-solid fa-universal-access"></i>
+            <h3>Accessibility Support</h3>
+            <p>High contrast, large buttons, keyboard-friendly controls, and readable typography.</p>
+          </article>
+
+          <article class="feature-card glass-card reveal">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>Training Mode</h3>
+            <p>Practice with random prompts, instant feedback, progress, and scoring.</p>
+          </article>
+
+          <article class="feature-card glass-card reveal">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Secure Communication</h3>
+            <p>Runs in your browser. Your conversions stay local and are never uploaded.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content reveal">
+            <p class="eyebrow">About Morse Master</p>
+            <h2>A modern Morse code toolkit</h2>
+            <p>
+              Morse Master is a polished browser-based application designed to make Morse code
+              conversion simple, interactive, and accessible.
+            </p>
+
+            <div class="about-list">
+              <div>
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <div>
+                  <h3>Problem Statement</h3>
+                  <p>
+                    Many Morse tools are plain, one-directional, or lack interactive learning features.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <i class="fa-solid fa-bullseye"></i>
+                <div>
+                  <h3>Objectives</h3>
+                  <p>
+                    Provide fast conversion, audio output, visual signaling, error handling,
+                    and practical training in one clean interface.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <i class="fa-solid fa-code"></i>
+                <div>
+                  <h3>Technologies Used</h3>
+                  <p>
+                    HTML, CSS, JavaScript, Web Audio API, localStorage, CSS animations,
+                    Flexbox, and Grid.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card stats-card reveal">
+            <div>
+              <strong>100%</strong>
+              <span>Client-side</span>
+            </div>
+
+            <div>
+              <strong>A-Z</strong>
+              <span>Letters supported</span>
+            </div>
+
+            <div>
+              <strong>0-9</strong>
+              <span>Numbers supported</span>
+            </div>
+
+            <div>
+              <strong>∞</strong>
+              <span>Practice rounds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Morse Master — Built for fast conversion, training, and accessible signal feedback.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
