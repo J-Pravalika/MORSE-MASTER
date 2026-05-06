@@ -25,7 +25,7 @@ A modern, interactive web application to convert **Text ↔ Morse Code** with au
 - LocalStorage  
 
 ---
-
+## 📂 Project Structure
 MORSE-MASTER/
 │
 ├── index.html
@@ -74,4 +74,4 @@ OR use Live Server in VS Code.
 
 Inspired by the importance of Morse code in communication systems and modern accessibility needs.
 
-## 📂 Project Structure
+
